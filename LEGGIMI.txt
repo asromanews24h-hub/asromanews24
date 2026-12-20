@@ -1,0 +1,49 @@
+ROMANEWS24 - versione HTML (nessuna installazione)
+===================================================
+
+COSA C'E'
+  index.html        il sito pubblico (home, notizie, categorie, ricerca, Giornale del Giorno)
+  admin.html        l'area staff (accesso, notizie, foto, card PNG/PDF, commenti, breaking)
+  config.js         indirizzo e chiave di Supabase (gia' compilati)
+  brand/            metti qui wolf.png e logo.png
+  supabase/         schema.sql e seed.sql da eseguire su Supabase
+  css/ js/ fonts/   il resto (non toccare)
+
+PASSI
+1) SUPABASE (una volta sola)
+   - Apri il tuo progetto su supabase.com > SQL Editor.
+   - Incolla ed esegui il contenuto di supabase/schema.sql. Poi supabase/seed.sql (notizie di esempio, facoltativo).
+   - Authentication > Users > Add user: crea il tuo utente (email + password).
+   - SQL Editor, rendi admin quell'utente:
+       update public.profiles set role='admin' where id=(select id from auth.users where email='tua@email.it');
+   - IMPORTANTE: Authentication > Sign In / Providers (o Settings) > disattiva "Allow new users to sign up".
+     Altrimenti chiunque potrebbe registrarsi e diventare redattore.
+
+2) PROVA IN LOCALE
+   Non aprire i file con doppio clic (i browser bloccano alcune funzioni). Serve un mini server:
+   nella cartella apri il terminale e scrivi:   python3 -m http.server 8000
+   poi vai su http://localhost:8000  (sito)  e  http://localhost:8000/admin.html  (staff).
+   (Senza Python: usa l'estensione "Live Server" di VS Code.)
+
+3) METTI ONLINE (scegli una strada)
+   A) Netlify - la piu' semplice: vai su app.netlify.com/drop e trascina l'intera cartella. Fatto, ottieni un indirizzo.
+   B) Vercel: vercel.com > Add New > Project > carica la cartella (o collega GitHub). Nessuna impostazione da cambiare.
+   C) GitHub Pages: carica la cartella su un repository e attiva Settings > Pages.
+   Il dominio (romanews24.it) si collega dalle impostazioni "Domains" del servizio scelto.
+
+4) DOPO LA PUBBLICAZIONE
+   Supabase > Authentication > URL Configuration: imposta Site URL con l'indirizzo del sito.
+
+COME SI USA
+  - /admin.html > Nuova notizia > compili titolo, testo, categoria, foto (Carica foto) e stato "Pubblicata".
+  - Card: compili Nome, Fascia e Citazione (parole in giallo tra *asterischi*). L'anteprima si aggiorna da sola.
+    Altre citazioni (una per riga) = slide successive. Pulsanti: Scarica PDF e PNG 1, 2...
+  - Usa "Carica foto" (non incollare link di altri siti): cosi' PNG e PDF funzionano sempre.
+
+DIFFERENZE RISPETTO ALLA VERSIONE NEXT.JS
+  - Il Giornale del Giorno si compone al volo con le notizie delle ultime 24 ore (non viene salvato ne' pubblicato dal cron).
+  - Manca "suggerisci da link" e i tag.
+  - Google vede meno bene le singole notizie e la card non diventa l'anteprima quando condividi il link
+    (servirebbe un server). Per un sito di notizie che punta su Google, la versione Next.js e' piu' adatta.
+  - Privacy e Cookie sono modelli da far rivedere.
+  - Non mettere MAI nel config.js la chiave segreta (sb_secret_... / service_role).

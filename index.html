@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romanews24 – Tutte le notizie sulla AS Roma</title>
+<meta name="description" content="Calciomercato, partite, allenamenti, interviste e conferenze stampa: tutto sulla Roma, ogni giorno.">
+<meta property="og:site_name" content="Romanews24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Romanews24 – Tutte le notizie sulla AS Roma">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="breaking"></div>
+<header class="topbar">
+  <div class="wrap">
+    <a href="#/" class="logo" id="logo" aria-label="Romanews24">ROMA<span>NEWS</span>24</a>
+    <nav class="nav" id="nav"></nav>
+    <button class="iconbtn" id="btnSearch" aria-label="Cerca">🔍</button>
+    <button class="iconbtn" id="btnTheme" aria-label="Tema chiaro/scuro">🌓</button>
+  </div>
+  <div class="searchbox" id="searchbox"><div class="wrap"><form id="searchForm"><input id="q" type="search" placeholder="Cerca una notizia…" autocomplete="off"></form></div></div>
+</header>
+<main class="wrap" id="app"><p class="empty">Caricamento…</p></main>
+<footer>
+  <div class="wrap">
+    <div><b class="display" style="font-size:20px">ROMANEWS24</b><br>Sito non ufficiale. Marchi e stemmi appartengono ai rispettivi proprietari.</div>
+    <div>
+      <a href="#/p/chi-siamo">Chi siamo</a><a href="#/p/contatti">Contatti</a><a href="#/p/privacy">Privacy</a><a href="#/p/cookie">Cookie</a><a href="#/giornale">Giornale del Giorno</a>
+      <br><span id="socials"></span>
+    </div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
