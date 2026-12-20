@@ -47,3 +47,21 @@ DIFFERENZE RISPETTO ALLA VERSIONE NEXT.JS
     (servirebbe un server). Per un sito di notizie che punta su Google, la versione Next.js e' piu' adatta.
   - Privacy e Cookie sono modelli da far rivedere.
   - Non mettere MAI nel config.js la chiave segreta (sb_secret_... / service_role).
+
+
+CORREZIONE PER UN DATABASE GIA' ESISTENTE (IMPORTANTE)
+  Se avevi gia' eseguito una versione precedente dello schema, NON rieseguire
+  tutto schema.sql: contiene istruzioni di creazione iniziale e puo' fermarsi
+  perche' le tabelle esistono gia'.
+  In Supabase > SQL Editor esegui SOLO supabase/fix_permissions.sql.
+  Questa migrazione assegna i GRANT necessari e sistema la policy categories_read.
+  Non elimina tabelle, articoli, categorie, utenti o immagini.
+
+
+AGGIORNAMENTO GRAFICO ROMANEWS24
+  Questa versione rinnova la grafica pubblica e l'area staff, aggiunge il
+  pulsante "Area staff" nell'header e una nuova hero section in homepage.
+  Il collegamento di accesso porta ad admin.html e usa il login Supabase
+  gia' esistente: non sono state modificate credenziali, ruoli o dati.
+  Per pubblicare, sostituisci i file del sito con quelli di questo archivio.
+  Mantieni config.js e la cartella supabase come parte del progetto.

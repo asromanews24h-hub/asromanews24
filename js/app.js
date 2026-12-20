@@ -52,7 +52,19 @@ async function feedList(box, build, withHero) {
 
 async function pageHome() {
   setMeta("");
-  app.innerHTML = '<h1 class="page">Ultime notizie</h1><div id="feed"></div>';
+  app.innerHTML = `
+    <section class="welcome">
+      <div class="welcome-copy">
+        <span class="eyebrow"><i></i> IL CUORE GIALLOROSSO, OGNI GIORNO</span>
+        <h1>LA ROMA.<br><em>SENZA FILTRI.</em></h1>
+        <p>Notizie, calciomercato, partite e tutto quello che batte al ritmo dei nostri colori.</p>
+        <a class="welcome-cta" href="#feed">Scopri le notizie <span>↓</span></a>
+      </div>
+      <div class="welcome-mark" aria-hidden="true"><span class="mark-circle">ASR</span><span class="mark-word">ROMA<br>NEWS<span>24</span></span><i class="mark-star">✦</i></div>
+      <div class="welcome-foot"><span>SEMPRE AL FIANCO DEI GIALLOROSSI</span><span>PASSIONE • IDENTITÀ • APPARTENENZA</span></div>
+    </section>
+    <div class="feed-heading"><div><span class="eyebrow">DALLA CAPITALE</span><h2 class="sec">ULTIME NOTIZIE</h2></div><span class="feed-live"><i></i> AGGIORNAMENTI</span></div>
+    <div id="feed"></div>`;
   await feedList(document.getElementById("feed"), () => live(LIST), true);
 }
 async function pageCategory(slug) {

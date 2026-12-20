@@ -227,3 +227,24 @@ create policy "media_staff_update" on storage.objects for update
   using (bucket_id = 'media' and public.is_staff());
 create policy "media_staff_delete" on storage.objects for delete
   using (bucket_id = 'media' and public.is_staff());
+
+
+-- =====================================================================
+
+-- =====================================================================
+-- PERMESSI SQL (GRANT) - necessari oltre alle policy RLS
+-- =====================================================================
+grant usage on schema public to anon, authenticated;
+grant select on table
+  public.categories, public.tags, public.posts, public.post_tags,
+  public.daily_newspapers, public.post_reactions, public.comments,
+  public.site_settings
+to anon, authenticated;
+grant insert on table public.comments to anon, authenticated;
+grant select, insert, update, delete on table
+  public.profiles, public.categories, public.tags, public.posts,
+  public.post_tags, public.daily_newspapers, public.post_views,
+  public.post_reactions, public.comments, public.site_settings
+to authenticated;
+grant execute on function public.track_view(uuid) to anon, authenticated;
+grant execute on function public.react(uuid, text) to anon, authenticated;

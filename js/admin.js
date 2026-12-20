@@ -11,10 +11,17 @@ async function boot() {
 }
 function showLogin(msg) {
   $("#btnOut").style.display = "none"; $("#who").textContent = "";
-  root.innerHTML = `<form class="login box" id="lf"><h2 class="display" style="margin-top:0">ACCESSO STAFF</h2>
-    <label class="f">Email</label><input type="email" name="e" required autocomplete="username">
-    <label class="f">Password</label><input type="password" name="p" required autocomplete="current-password">
-    <p class="err" id="lerr">${esc(msg || "")}</p><button class="btn pri" style="width:100%">Entra</button></form>`;
+  root.innerHTML = `<form class="login box" id="lf">
+    <a class="login-back" href="index.html">← Torna a Romanews24</a>
+    <div class="login-emblem">ASR</div>
+    <span class="eyebrow">ROMANEWS24 · REDAZIONE</span>
+    <h2 class="display">BENTORNATO<br><span>IN REDAZIONE.</span></h2>
+    <p class="login-intro">Accedi al pannello riservato allo staff per gestire notizie, commenti e aggiornamenti.</p>
+    <label class="f">Email</label><input type="email" name="e" required autocomplete="username" placeholder="nome@redazione.it">
+    <label class="f">Password</label><input type="password" name="p" required autocomplete="current-password" placeholder="La tua password">
+    <p class="err" id="lerr">${esc(msg || "")}</p><button class="btn pri login-submit">Accedi all'area staff <span>→</span></button>
+    <p class="login-secure">ACCESSO RISERVATO · CONNESSIONE SICURA</p>
+  </form>`;
   $("#lf").onsubmit = async (e) => {
     e.preventDefault(); const f = e.target;
     const { data, error } = await sb.auth.signInWithPassword({ email: f.e.value.trim(), password: f.p.value });
